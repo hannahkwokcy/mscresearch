@@ -35,16 +35,50 @@ The `Multiclass_Classification` folder contains the following subfolders and fil
 
 The `Grad-CAM++` folder contains the following subfolders and files:
 - `binary_mobilenet.py`: Python code for generating Grad-CAM++ images using the MobileNetV2 model
-- `binary_mobilenet.py`: Python code for generating Grad-CAM++ images using the ResNet50 model
+- `binary_resnet.py`: Python code for generating Grad-CAM++ images using the ResNet50 model
 - `multiclass_mobilenet.py`: Python code for generating Grad-CAM++ images using the MobileNetV2 model
-- `multiclass_mobilenet.py`: Python code for generating Grad-CAM++ images using the ResNet50 model
+- `multiclass_resnet.py`: Python code for generating Grad-CAM++ images using the ResNet50 model
 - `Results`:
 	- {model}_{image_type}.png: Resulting Grad-CAM++ image overlays
-# Pre-requisites
 
 # Features
 - Progressive Relaxation Segmentation Cascade: Automated U-Net pipeline achieving a Dice Coefficient of 0.70 to isolate the pupillary region, systematically mitigating "shortcut learning" from skin/eyelash artifacts.
 - Ordinal Multiclass Grading: Implements the CORAL (Consistent Ordinal Regression for Neural Networks) loss framework to respect the continuous biological progression of cataract severity (Normal, Mild, Severe).
-= Multi-Architecture Benchmarking: Comprehensive cross-evaluation comparing traditional CNN architectures (ResNet50, DenseNet121, MobileNetV2) against large-scale Vision Foundation Models (CLIP, DINOv2).
-= Rigorous Generalization Testing: All pipelines evaluated via 5-fold cross-validation alongside strictly isolated external cohort testing to map real-world deployment performance.
-= Visual Model Explainability: Native integration of Grad-CAM++ feature attribution mapping to visually audit networks and verify anatomically grounded clinical decisions.
+- Multi-Architecture Benchmarking: Comprehensive cross-evaluation comparing traditional CNN architectures (ResNet50, DenseNet121, MobileNetV2) against large-scale Vision Foundation Models (CLIP, DINOv2).
+- Rigorous Generalization Testing: All pipelines evaluated via 5-fold cross-validation alongside strictly isolated external cohort testing to map real-world deployment performance.
+- Visual Model Explainability: Native integration of Grad-CAM++ feature attribution mapping to visually audit networks and verify anatomically grounded clinical decisions.
+
+# Pre-requisites
+Before running the scripts, ensure  Python 3.8+ is installed. A CUDA-capable GPU is highly recommended for running the  models efficiently.
+
+1. Install PyTorch (with GPU Support)
+Because PyTorch installation depends on your local hardware, please install it first using the command appropriate for your system. For CUDA 11.8 support, run:
+```bash
+pip install torch==1.10.1 torchvision==0.11.2 --extra-index-url https://download.pytorch.org/whl/cu113
+```
+2. Install the remaining dependencies
+Once PyTorch is installed, you can install the rest of the required packages using the requirements.txt file:
+```bash
+pip install -r requirements.txt
+```
+# Usage
+
+Follow these steps in order to replicate the pipeline, from raw data processing to explainability mapping:
+
+
+```bash
+# Image Segmentation
+python segmentation/segmentation.py
+
+# Example: Train ResNet50 for binary detection
+python Binary_Detection/CNN/resnet50.py
+
+# Example: Run CLIP zero-shot evaluation
+python Binary_Detection/Foundation_Models/clip.py
+
+# Example: ResNet50 for multiclass classification
+python Multiclass_Classification/CNN/resnet50_coral.py
+
+# Example: Run Grad-Cam++ analysis
+python Grad-CAM++/binary_resnet50.py
+```
