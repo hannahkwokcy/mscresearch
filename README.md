@@ -43,3 +43,8 @@ The `Grad-CAM++` folder contains the following subfolders and files:
 # Pre-requisites
 
 # Features
+- Progressive Relaxation Segmentation Cascade: Automated U-Net pipeline achieving a Dice Coefficient of 0.70 to isolate the pupillary region, systematically mitigating "shortcut learning" from skin/eyelash artifacts.
+- Ordinal Multiclass Grading: Implements the CORAL (Consistent Ordinal Regression for Neural Networks) loss framework to respect the continuous biological progression of cataract severity (Normal, Mild, Severe).
+= Multi-Architecture Benchmarking: Comprehensive cross-evaluation comparing traditional CNN architectures (ResNet50, DenseNet121, MobileNetV2) against large-scale Vision Foundation Models (CLIP, DINOv2).
+= Rigorous Generalization Testing: All pipelines evaluated via 5-fold cross-validation alongside strictly isolated external cohort testing to map real-world deployment performance.
+= Visual Model Explainability: Native integration of Grad-CAM++ feature attribution mapping to visually audit networks and verify anatomically grounded clinical decisions.
