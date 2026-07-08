@@ -3,14 +3,15 @@ This repository contains the codes and outputs for the MSc Bioinformatics resear
 
 # Objectives
 - Develop a pre-processing model for image segmentation to enhance CNN model performance
-- Select, adapt and train selected CNN models for binary detection and multi-class classification
+- Select, adapt and train selected CNN models for binary detection and multiclass classification
+- Conduct a supplementary investigation into the effectiveness of foundation models using a similar methodological framework as the primary analysis
 - Evaluate, compare and recommend suitable models for future development and use
 
 # Background
 Cataract is characterised by clouding of the lens and is a leading cause of blindness worldwide. Underdiagnosis remains a major challenge and results in functional impairments, prompting artificial intelligence assisted solutions. Current cataract research heavily focuses on surgical treatment methods while developed detection models utilise medical photographs that are inaccessible for most. Convolution neural networks (CNN) is a feedforward neural network strong in image-based pattern recognition tasks by kernel optimisation. This research adapts existing CNN models to detect and classify cataract cases in digital camera images.
 
 # Dataset
-The original dataset for the binary classification is obtained from the train directory of https://github.com/krishnabojha/Cataract_Detection-using-CNN, which contains 4354 cataract and 3714 normal images used for training. The external validation dataset is obtained from https://www.kaggle.com/datasets/nandanp6/cataract-image-dataset, with all 306 cataract and 306 normal images used for testing. Both datasets are pre-processed with a pre-segmentation model trained with 240 manually curated binary image masks by applying a three-phase circle crop to isolate the iris.
+The training dataset for binary detection was obtained from https://github.com/krishnabojha/Cataract_Detection-using-CNN, containing 5,154 normal images and 4,514 cataract images. The external testing dataset collected from https://www.kaggle.com/datasets/nandanp6/cataract-image-dataset consisted of 306 normal images and 306 cataract images. Multiclass classification training images were collected from https://github.com/piygot5/Cataract-Detection-and-Classification, containing 166 normal, 220 mild cataract and 164 severe cataract images. External testing images from https://universe.roboflow.com/cataract/cataract-v01/dataset/7 contained 94 normal, 107 mild and 98 severe cataract images. 80% of the training dataset was used for training and the remaining 20% for internal testing. Grouped 5-fold cross-validation was performed with images divided into mutually exclusive training and validation sets.
 
 # Repository Contents
 The `segmentation` folder contains the following subfolders and files:
